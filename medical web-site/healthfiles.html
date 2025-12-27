@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health Files | Virtual Healthcare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f9fafc;
+  margin: 0;
+}
+
+.header {
+  background: #0059b2;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 700px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #0059b2;
+  font-size: 18px;
+}
+
+h2 {
+  color: #0059b2;
+  margin: 15px 0;
+}
+
+.upload-box {
+  background: #f2f7fb;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.upload-box input,
+.upload-box textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.upload-btn {
+  background: #0059b2;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.file-card {
+  background: #f9fbff;
+  border: 1px solid #dce3ea;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(80,120,170,0.06);
+}
+
+.file-name {
+  font-weight: bold;
+}
+
+.file-actions button {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #e7f2ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Virtual Healthcare Portal</h1>
+</div>
+
+<div class="container">
+  <a href="dashboard.html" class="back-btn">← Back</a>
+
+  <h2>Health Files</h2>
+
+  <!-- UPLOAD SECTION -->
+  <div class="upload-box">
+    <h3>Upload Medical File</h3>
+    <input type="file" id="fileInput" required>
+    <textarea id="fileNote" placeholder="Add notes (optional)"></textarea>
+    <button class="upload-btn" onclick="uploadFile()">Upload</button>
+  </div>
+
+  <!-- FILE LIST -->
+  <div id="fileList"></div>
+</div>
+
+<script>
+function uploadFile() {
+  const fileInput = document.getElementById("fileInput");
+  const note = document.getElementById("fileNote").value;
+
+  if (fileInput.files.length === 0) {
+    alert("Please select a file");
+    return;
+  }
+
+  const file = fileInput.files[0];
+
+  const card = document.createElement("div");
+  card.className = "file-card";
+
+  card.innerHTML = `
+    <div class="file-name">${file.name}</div>
+    <div>Type: ${file.type || "Unknown"}</div>
+    <div>Date: ${new Date().toLocaleDateString()}</div>
+    <div>Notes: ${note || "None"}</div>
+
+    <div class="file-actions">
+      <button onclick="alert('Preview coming soon')">View</button>
+      <button onclick="alert('Download coming soon')">Download</button>
+    </div>
+  `;
+
+  document.getElementById("fileList").appendChild(card);
+
+  fileInput.value = "";
+  document.getElementById("fileNote").value = "";
+}
+</script>
+
+</body>
+</html>

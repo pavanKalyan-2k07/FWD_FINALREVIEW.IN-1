@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointments | Virtual Healthcare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f9fafc;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: #0059b2;
+      color: white;
+      padding: 18px 32px;
+      box-shadow: 0 2px 14px rgba(30,70,180,0.09);
+    }
+
+    .header-title {
+      font-size: 2em;
+      letter-spacing: 0.07em;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 24px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(50,50,93,0.07);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: #0059b2;
+      font-size: 18px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #0059b2;
+      margin-bottom: 15px;
+    }
+
+    .actions-row {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .new-app-btn {
+      background: #0059b2;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .appointment {
+      border: 1px solid #d5e4ef;
+      background: #f2f7fb;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 9px rgba(70,120,170,0.06);
+    }
+
+    .appt-id {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .status {
+      color: green;
+      font-weight: bold;
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-bg.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      padding: 26px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      color: #0059b2;
+      margin-bottom: 15px;
+    }
+
+    .modal-box input,
+    .modal-box select {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    .modal-actions {
+      margin-top: 15px;
+    }
+
+    .modal-actions button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .book-btn {
+      background: #0059b2;
+      color: white;
+    }
+
+    .cancel-btn {
+      background: #aaa;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="header-title">Virtual Healthcare Portal</div>
+  </div>
+
+  <div class="container">
+
+    <a href="#" class="back-btn">&#8592; Back</a>
+
+    <div class="actions-row">
+      <button class="new-app-btn" onclick="openAppointmentModal()">+ New Appointment</button>
+    </div>
+
+    <h2>Your Appointments</h2>
+
+    <!-- APPOINTMENTS LIST -->
+    <div id="appointments-list">
+
+      <div class="appointment">
+        <div class="appt-id">Appointment #A1001</div>
+        <div>Date: 2025-11-13</div>
+        <div>Time: 10:00 AM</div>
+        <div>Doctor: Dr. Smith</div>
+        <div>Type: Consultation</div>
+        <div>Status: <span class="status">Confirmed</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="appointment-modal">
+    <form class="modal-box" onsubmit="submitAppointment(event)">
+      <h3>Book New Appointment</h3>
+
+      <input type="text" id="patientName" placeholder="Patient Name" required>
+      <input type="date" id="appointmentDate" required>
+      <input type="time" id="appointmentTime" required>
+
+      <select id="appointmentType" required>
+        <option value="">Select Type</option>
+        <option>Consultation</option>
+        <option>Follow-up</option>
+        <option>Lab Test</option>
+      </select>
+
+      <input type="text" id="doctorName" placeholder="Doctor Name" required>
+
+      <div class="modal-actions">
+        <button type="submit" class="book-btn">Book</button>
+        <button type="button" class="cancel-btn" onclick="closeAppointmentModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let appointmentNumber = 1002;
+
+    function openAppointmentModal() {
+      document.getElementById("appointment-modal").classList.add("active");
+    }
+
+    function closeAppointmentModal() {
+      document.getElementById("appointment-modal").classList.remove("active");
+    }
+
+    function submitAppointment(event) {
+      event.preventDefault();
+
+      const date = appointmentDate.value;
+      const time = appointmentTime.value;
+      const type = appointmentType.value;
+      const doctor = doctorName.value;
+
+      const div = document.createElement("div");
+      div.className = "appointment";
+
+      div.innerHTML = `
+        <div class="appt-id">Appointment #A${appointmentNumber++}</div>
+        <div>Date: ${date}</div>
+        <div>Time: ${time}</div>
+        <div>Doctor: ${doctor}</div>
+        <div>Type: ${type}</div>
+        <div>Status: <span class="status">Confirmed</span></div>
+      `;
+
+      document.getElementById("appointments-list").appendChild(div);
+
+      event.target.reset();
+      closeAppointmentModal();
+    }
+  </script>
+   <a href="my-records.html">
+  <button>My Records</button>
+</a>
+
+</body>
+</html>

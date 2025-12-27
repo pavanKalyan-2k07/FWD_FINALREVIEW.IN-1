@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Receipts | Virtual Healthcare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f9fafc;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0059b2;
+      color: white;
+      padding: 20px 32px;
+      box-shadow: 0 2px 14px rgba(30,70,180,0.09);
+    }
+
+    .header-title {
+      font-size: 2.1em;
+      letter-spacing: 0.06em;
+    }
+
+    .calendar-box {
+      background: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #222;
+      text-align: center;
+      box-shadow: 0 1px 6px rgba(30,70,180,0.11);
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 30px auto;
+      padding: 24px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: #0059b2;
+      font-size: 18px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      color: #0059b2;
+      margin-bottom: 22px;
+    }
+
+    .receipt {
+      background: #f2f7fb;
+      border: 1px solid #dce3ea;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 9px rgba(90,120,170,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .receipt:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 18px rgba(90,120,170,0.15);
+    }
+
+    .receipt-id {
+      font-weight: bold;
+      font-size: 1.14em;
+      margin-bottom: 6px;
+    }
+
+    .green {
+      color: #15b026;
+      font-weight: bold;
+    }
+
+    .download-btn {
+      margin-top: 12px;
+      padding: 7px 18px;
+      border: none;
+      border-radius: 6px;
+      background: #e7f2ff;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .download-btn:hover {
+      background: #d0e5fc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-title">Virtual Healthcare Portal</div>
+    <div class="calendar-box">
+      <b id="calendar-date"></b><br>
+      <input type="date" id="calendar-picker">
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+    <a href="main-page.html" class="back-btn">&#8592; Back to Main Interface</a>
+
+    <h2>E-Receipts</h2>
+
+    <!-- RECEIPT 1 -->
+    <div class="receipt">
+      <div class="receipt-id">Receipt ID: RCP-002134</div>
+      <div>Date: 2025-11-01</div>
+      <div>Type: Virtual Consultation</div>
+      <div>Details: Consultation with Dr. Smith</div>
+      <div>Amount: <b>₹600</b></div>
+      <div>Status: <span class="green">Paid</span></div>
+      <button class="download-btn" onclick="alert('Download coming soon!')">
+        Download PDF
+      </button>
+    </div>
+
+    <!-- RECEIPT 2 -->
+    <div class="receipt">
+      <div class="receipt-id">Receipt ID: RCP-002139</div>
+      <div>Date: 2025-11-05</div>
+      <div>Type: Lab Test</div>
+      <div>Details: Blood Test</div>
+      <div>Amount: <b>₹350</b></div>
+      <div>Status: <span class="green">Paid</span></div>
+      <button class="download-btn" onclick="alert('Download coming soon!')">
+        Download PDF
+      </button>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const today = new Date();
+    const dateText = today.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+    document.getElementById("calendar-date").textContent = dateText;
+    document.getElementById("calendar-picker").value =
+      today.toISOString().split("T")[0];
+
+    document.getElementById("calendar-picker").addEventListener("change", function () {
+      document.getElementById("calendar-date").textContent =
+        new Date(this.value).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+    });
+  </script>
+
+</body>
+</html>

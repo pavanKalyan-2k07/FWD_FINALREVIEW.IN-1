@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Records | Virtual Healthcare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: 'Segoe UI', Arial;
+  background: #f9fafc;
+  margin: 0;
+}
+.header {
+  background: #0059b2;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+h2 {
+  color: #0059b2;
+  margin-top: 30px;
+}
+
+.card {
+  background: #f2f7fb;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.empty {
+  color: gray;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>My Records</h1>
+</div>
+
+<div class="container">
+
+  <!-- APPOINTMENTS -->
+  <h2>Appointments</h2>
+  <div id="appointments"></div>
+
+  <!-- HEALTH FILES -->
+  <h2>Health Files</h2>
+  <div id="files"></div>
+
+  <!-- RECEIPTS -->
+  <h2>E-Receipts</h2>
+  <div id="receipts"></div>
+
+</div>
+<script>
+function showData(key, container, formatter) {
+  const data = JSON.parse(localStorage.getItem(key)) || [];
+
+  if (data.length === 0) {
+    container.innerHTML = "<p class='empty'>No records found</p>";
+    return;
+  }
+
+  data.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = formatter(item);
+    container.appendChild(div);
+  });
+}
+/* APPOINTMENTS */
+showData("appointments",
+  document.getElementById("appointments"),
+  a => `
+    <b>Appointment #${a.id}</b><br>
+    Date: ${a.date}<br>
+    Time: ${a.time}<br>
+    Doctor: ${a.doctor}<br>
+    Status: ${a.status}
+  `
+);
+
+/* HEALTH FILES */
+showData("healthFiles",
+  document.getElementById("files"),
+  f => `
+    <b>${f.name}</b><br>
+    Type: ${f.type}<br>
+    Date: ${f.date}<br>
+    Notes: ${f.note || "None"}
+  `
+);
+
+/* RECEIPTS */
+showData("receipts",
+  document.getElementById("receipts"),
+  r => `
+    <b>Receipt ${r.id}</b><br>
+    Date: ${r.date}<br>
+    Type: ${r.type}<br>
+    Amount: ${r.amount}<br>
+    Status: ${r.status}
+  `
+);
+</script>
+
+</body>
+</html>

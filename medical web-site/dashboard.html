@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web page </title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+    body{
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+        line-height: 1.6;
+    }
+    header,nav,main,section,article,aside,footer{
+        padding: 1px;
+        margin: 5px;
+    }
+    header{
+        background-color: #0599f5;
+        color: #ffffff;
+        text-align: center;
+        border-radius: 5px;
+    }
+    nav ul{
+        list-style: none;
+        padding: 0;
+        display: flex;
+        justify-content: space-evenly;
+    }
+    nav ul li {
+        display: inline-block;
+        border-radius: 5px;
+        padding: 10px;
+    }
+    nav ul li a{
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 18px;
+    }
+    main{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    footer{
+        background-color: #333333;
+        color: rgb(100, 125, 85);
+        text-align: center;
+        padding: 10px;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        margin-top: 10px;
+    }
+    nav ul li a:hover{
+        background-color: rgb(38, 2, 247);
+        border-radius: 5px;
+        border: 1px solid rgb(6, 6, 6);
+        padding: 10px;
+        transition: all 0.3s cubic-bezier(0.39,0.575,0.565,1);
+    }
+    .main{
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 5px;
+        margin: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+    }
+    .maincontent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 60px 10%;
+  background: linear-gradient(to right, #e8f0ff, #ffffff);
+}
+
+.maincontent-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.maincontent-text h1 {
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.maincontent-text span {
+  color: #007bff;
+}
+
+.maincontent-text p {
+  margin: 20px 0;
+  color: #555;
+  line-height: 1.6;
+}
+.maincontent-img img {
+  width: 580px;
+  border-radius: 12px;
+}
+.choose {
+    text-align: center;
+    color: #333333;
+    align-items: center;
+}
+.choose h1 {
+    font-size: 26px;
+}
+.choose p {
+    font-size: 18px;
+    color: #666666;
+    line-height: 1.5;
+}
+ .services{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+        width: 100%;
+        padding: 20px 9%;
+        background-color: rgb(232, 240, 255);
+        color: #333;
+        text-align: center;
+      } 
+      .services .heading{
+        font-size: 36px;
+        margin-bottom: 20px;
+      }
+        .services .wrapper{
+            gap: 20px;
+            display: grid;
+        }
+        .wrapper .box{
+            padding: 40px,30px ;
+            background: #ffffff;
+            border-radius: 10px;
+            transition: .5s;
+        }
+        .wrapper .box:hover{
+            transform: scale(1.03);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+        .box h2{
+            font-size: 24px;
+            margin-bottom: 0px;
+        }
+        .box p{
+            font-size: 16px;
+            color: #666666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .box .btn{
+            display: inline-block;
+            padding:5px;
+            background-color: #007bff;
+            border: 2px solid #7494ec;
+            color: #ffffff;
+            border-radius: 6px;
+            width: 100px;
+            text-decoration: none;
+            margin-bottom: 16px;
+            font-weight: 500;
+            transform: scale(1.03);
+        }
+        .box .btn:hover{
+            background-color: #0056b3;
+            border-color: #003f7f;
+        }
+        .box img{
+            width: 80px;
+            margin-bottom: 0%;
+            margin-top: 5px;
+        }
+    .footer{
+        background-color: #181818b5;
+        color: rgb(255, 255, 255);
+        text-align: center;
+        padding: 10px;
+        position: relative;
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+  <div class="header-left">
+   
+  </div>
+
+  <div class="header-center">
+    <h1>MediConnect</h1>  
+  </div>
+  <nav>
+    <ul>
+      <li><a href="dashboard.html" target="_blank">Home</a></li>
+      <li><a href="appointments.html" target="_blank">Appointments</a></li>
+      <li><a href="E-prescripts.html" target="_blank">E-Prescriptions</a></li>
+      <li><a href="aboutpage.html" target="_blank">About Us</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="loginpage.html" class="login-btn">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+    <main> 
+           <section id="home" class="maincontent">
+    <div class="maincontent-text">
+      <h1>Your Health, <span>Our Priority</span></h1>
+      <p>
+        Connect with certified doctors online, receive e-prescriptions, 
+        and manage your health records — all from the comfort of your home.
+      </p>
+    </div>
+    <div class="maincontent-img">
+      <img src="images/banner_img-scaled.png" alt="Doctor Consultation">
+    </div>
+    <div class="choose">
+        <h1>Why Choose MediConnect?</h1>
+        <p> <p>Experience seamless healthcare with our comprehensive telemedicine platform</p></p>
+    </div>
+  </section>
+      <section class="services">
+        <h1 class="heading">Services</h1>
+        <div class="wrapper">
+            <div class="box">
+                <img src="images/Zoom-icon.png" alt="Virtual Consultations">
+                <h2>Virtual Consultations</h2>
+                <p>Connect with qualified doctors through secure video calls anytime, anywhere.</p>
+                <a href="videoconsultation.html" class="btn">Enter</a>
+            </div>
+            <div class="box">
+                <img src="images/notes2.png" alt="E-Prescriptions" style="height: 50px; width: 60px;">
+                <h2>E-Prescriptions</h2>
+                <p>Receive digital prescriptions directly to your device for easy access and management.</p>
+                <a href="E-prescripts.html" class="btn">Enter</a>
+            </div>
+            <div class="box">
+                <img src="images/healthfiles logo.png" alt="record" style="height: 60px; width: 60px;">
+                <h2>Health Records</h2>
+                <p>Store and manage your medical history securely in one convenient location.</p>
+                <a href="healthfiles.html" class="btn">Enter</a>
+            </div>
+            <div class="box">
+                <img src="images/appoientment logo.png" alt="Appointment Scheduling" style="height: 70px; width: 60px;">
+                <h2>Appointment Scheduling</h2>
+                <p>Book appointments with healthcare providers at your convenience.</p>
+                <a href="appointments.html" target="_blank" class="btn">Enter</a>
+            </div>
+             <div class="box">
+                <img src="images/MY health record logo.png" alt="Appointment Scheduling" style="height: 70px; width: 60px;">
+                <h2>Your Info</h2>
+                <p>all your health information is stored here</p>
+                <a href="myrecords.html" target="_blank" class="btn">Enter</a>
+            </div>
+
+        </div>
+    </section>
+    </main>
+    <footer class="footer">
+        &copy; 2025 Web Application. all rights reserved.
+    </footer>
+</body>
+</html>
